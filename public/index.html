@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>社内タイムライン | x_like</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-title">
+        <span class="logo">x_like</span>
+        <span class="tagline">社内の情報共有をスピーディーに</span>
+      </div>
+      <div class="user-settings">
+        <label for="authorInput">あなたの表示名</label>
+        <input id="authorInput" type="text" placeholder="例: 情シス 太郎" maxlength="50" />
+        <span id="userStatus" class="user-status"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="composer card">
+        <form id="postForm">
+          <textarea
+            id="postContent"
+            rows="4"
+            maxlength="280"
+            placeholder="いま社内で起きていることを共有しましょう (最大280文字)"
+          ></textarea>
+          <div class="composer-footer">
+            <div class="composer-meta">
+              <span id="charCounter">0 / 280</span>
+              <input id="topicInput" type="text" placeholder="#ハッシュタグ (任意)" maxlength="50" />
+            </div>
+            <button type="submit" class="primary">ポストする</button>
+          </div>
+          <p id="composerError" class="error-text" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters card">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="キーワードまたは投稿者で検索"
+            maxlength="100"
+          />
+          <button id="searchButton">検索</button>
+          <button id="resetSearchButton" class="ghost">リセット</button>
+        </div>
+        <div class="stats card">
+          <h2>活動状況</h2>
+          <dl>
+            <div>
+              <dt>総ポスト数</dt>
+              <dd id="totalPosts">0</dd>
+            </div>
+            <div>
+              <dt>総いいね数</dt>
+              <dd id="totalLikes">0</dd>
+            </div>
+            <div>
+              <dt>直近7日間のポスト</dt>
+              <dd id="postsLast7Days">0</dd>
+            </div>
+          </dl>
+          <button id="refreshButton" class="ghost">最新の投稿を取得</button>
+        </div>
+      </section>
+
+      <section class="timeline card">
+        <h2>タイムライン</h2>
+        <div id="timelineList" class="timeline-list"></div>
+        <div class="timeline-footer">
+          <button id="loadMoreButton" class="ghost">さらに読み込む</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>社内向けマイクロブログ。部門のナレッジ共有やリアルタイムなコミュニケーションにご活用ください。</p>
+    </footer>
+
+    <template id="timelineItemTemplate">
+      <article class="post">
+        <header>
+          <h3 class="author"></h3>
+          <time class="timestamp"></time>
+        </header>
+        <p class="content"></p>
+        <footer>
+          <div class="metrics">
+            <button class="like-button ghost"></button>
+            <span class="likes"></span>
+          </div>
+          <div class="topics"></div>
+        </footer>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
